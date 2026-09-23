@@ -123,9 +123,9 @@ const PLAN_STYLES: Record<string, { bg: string; text: string; border: string }> 
 
 function ProductCardSkeleton() {
   return (
-    <div className="group relative bg-card rounded-2xl border border-border p-6 animate-pulse">
-      <div className="flex items-start gap-4">
-        <div className="w-14 h-14 rounded-2xl bg-muted shrink-0" />
+    <div className="group relative bg-card rounded-2xl border border-border p-4 sm:p-6 animate-pulse">
+      <div className="flex items-start gap-3 sm:gap-4">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-muted shrink-0" />
         <div className="flex-1 space-y-2 pt-1">
           <div className="h-5 bg-muted rounded w-24" />
           <div className="h-4 bg-muted rounded w-full" />
@@ -204,35 +204,51 @@ export default function ProductSelectionPage() {
   const visibleProducts = products.filter((p) => p.enrollment.status !== "CANCELLED");
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
+    <div className="min-h-dvh bg-background relative flex flex-col">
       {/* Subtle background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.02] via-transparent to-primary/[0.02] pointer-events-none" />
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/[0.03] rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/[0.02] rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.02] via-transparent to-primary/[0.02]" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/[0.03] rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/[0.02] rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+      </div>
 
       {/* Top navigation bar */}
       <header className="relative border-b border-border/50 bg-card/80 backdrop-blur-sm">
-        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <img
               src="/afrisic-logo.png"
               alt="Afrisinc"
+              width={36}
+              height={36}
               className="w-9 h-9 rounded-xl object-contain"
             />
-            <span className="font-semibold text-foreground tracking-tight">Afrisinc</span>
+            <span className="hidden sm:inline font-semibold text-foreground tracking-tight">
+              Afrisinc
+            </span>
           </div>
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-            <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-muted/50 border border-border/50">
-              <div className="w-7 h-7 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <ThemeToggle size="touch" />
+            <div
+              className="flex min-w-0 items-center gap-2.5 p-1 sm:px-3 sm:py-1.5 rounded-full bg-muted/50 border border-border/50"
+              title={user?.name || "User"}
+            >
+              <div
+                aria-hidden="true"
+                className="w-7 h-7 shrink-0 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center"
+              >
                 <span className="text-xs font-semibold text-primary">{userInitials}</span>
               </div>
-              <span className="text-sm font-medium text-foreground">{user?.name || "User"}</span>
+              <span className="sr-only sm:not-sr-only sm:max-w-40 sm:truncate text-sm font-medium text-foreground">
+                {user?.name || "User"}
+              </span>
             </div>
             <button
+              type="button"
               onClick={handleSignOut}
-              className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              className="shrink-0 p-3 md:p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
               title="Sign out"
+              aria-label="Sign out"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -241,24 +257,24 @@ export default function ProductSelectionPage() {
       </header>
 
       {/* Main content */}
-      <main className="relative max-w-5xl mx-auto px-6 py-12">
+      <main className="relative flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Welcome section */}
-        <div className="mb-10">
+        <div className="mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
             <span className="text-xs font-medium text-primary">Dashboard</span>
           </div>
-          <h1 className="text-3xl font-bold text-foreground tracking-tight mb-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight mb-2 break-words">
             Welcome back, {firstName}
           </h1>
-          <p className="text-muted-foreground text-lg">
+          <p className="text-muted-foreground text-base sm:text-lg">
             Select a product to access its dashboard and manage your services.
           </p>
         </div>
 
         {/* Products section */}
         <div>
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center mb-4 sm:mb-6">
             <div className="flex items-center gap-3">
               <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider">
                 Your Products
@@ -282,17 +298,18 @@ export default function ProductSelectionPage() {
 
           {/* Error state */}
           {!loading && error && (
-            <div className="flex flex-col items-center justify-center py-16 px-6 rounded-2xl border border-destructive/20 bg-destructive/5">
+            <div className="flex flex-col items-center justify-center py-12 sm:py-16 px-4 sm:px-6 rounded-2xl border border-destructive/20 bg-destructive/5">
               <div className="w-14 h-14 rounded-2xl bg-destructive/10 flex items-center justify-center mb-4">
                 <AlertCircle className="w-7 h-7 text-destructive" />
               </div>
-              <h3 className="text-lg font-semibold text-foreground mb-1">
+              <h3 className="text-lg font-semibold text-foreground mb-1 text-center">
                 Unable to load products
               </h3>
               <p className="text-muted-foreground text-center max-w-sm mb-6">{error}</p>
               <button
+                type="button"
                 onClick={handleRetry}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
               >
                 Try Again
                 <ArrowRight className="w-4 h-4" />
@@ -302,16 +319,21 @@ export default function ProductSelectionPage() {
 
           {/* Empty state */}
           {!loading && !error && visibleProducts.length === 0 && (
-            <div className="flex flex-col items-center justify-center py-20 px-6 rounded-2xl border-2 border-dashed border-border bg-muted/20">
+            <div className="flex flex-col items-center justify-center py-12 sm:py-20 px-4 sm:px-6 rounded-2xl border-2 border-dashed border-border bg-muted/20">
               <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mb-4">
                 <Package className="w-8 h-8 text-muted-foreground" />
               </div>
-              <h3 className="text-lg font-semibold text-foreground mb-1">No products available</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-1 text-center">
+                No products available
+              </h3>
               <p className="text-muted-foreground text-center max-w-sm">
                 You don't have access to any products yet. Contact your administrator to request
                 access.
               </p>
-              <button className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+              <button
+                type="button"
+                className="mt-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+              >
                 Contact Support
                 <ArrowRight className="w-4 h-4" />
               </button>
@@ -337,13 +359,14 @@ export default function ProductSelectionPage() {
                 return (
                   <button
                     key={product.id}
+                    type="button"
                     disabled={!canLaunch}
                     onClick={() => handleSelectProduct(product)}
                     onMouseEnter={() => canLaunch && setHoveredProduct(product.id)}
                     onMouseLeave={() => setHoveredProduct(null)}
                     className={cn(
-                      "group relative text-left w-full rounded-2xl border bg-card p-6 transition-all duration-200",
-                      "focus:outline-none focus:ring-2 focus:ring-primary/20 focus:ring-offset-2 focus:ring-offset-background",
+                      "group relative flex min-w-0 flex-col text-left w-full rounded-2xl border bg-card p-4 sm:p-6 transition-all duration-200",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                       canLaunch
                         ? "hover:shadow-lg hover:shadow-primary/5 hover:border-primary/30 cursor-pointer"
                         : "opacity-60 cursor-not-allowed",
@@ -359,11 +382,11 @@ export default function ProductSelectionPage() {
                       )}
                     />
 
-                    <div className="relative flex items-start gap-4">
+                    <div className="relative flex items-start gap-3 sm:gap-4">
                       {/* Icon */}
                       <div
                         className={cn(
-                          "w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 transition-all duration-200",
+                          "w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 transition-all duration-200",
                           isHovered && "scale-105"
                         )}
                         style={{
@@ -372,7 +395,7 @@ export default function ProductSelectionPage() {
                         }}
                       >
                         <IconComponent
-                          className="w-7 h-7 transition-transform duration-200"
+                          className="w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-200"
                           style={{ color: `hsl(${color})` }}
                         />
                       </div>
@@ -382,7 +405,7 @@ export default function ProductSelectionPage() {
                         <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                           <h3
                             className={cn(
-                              "font-semibold text-foreground transition-colors duration-200",
+                              "min-w-0 break-words font-semibold text-foreground transition-colors duration-200",
                               isHovered && "text-primary"
                             )}
                           >
@@ -409,10 +432,10 @@ export default function ProductSelectionPage() {
                             {product.enrollment.plan}
                           </span>
                         </div>
-                        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+                        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2 [overflow-wrap:anywhere]">
                           {product.description || "No description available"}
                         </p>
-                        <p className="text-xs text-muted-foreground/70 mt-2">
+                        <p className="text-xs text-muted-foreground/70 mt-2 break-words">
                           {product.enrollment.accountType === "ORGANIZATION"
                             ? "Organization account"
                             : "Individual account"}
@@ -443,7 +466,7 @@ export default function ProductSelectionPage() {
                     {/* Bottom accent line */}
                     <div
                       className={cn(
-                        "absolute bottom-0 left-6 right-6 h-0.5 rounded-full transition-all duration-300",
+                        "absolute bottom-0 left-4 right-4 sm:left-6 sm:right-6 h-0.5 rounded-full transition-all duration-300",
                         isHovered ? "opacity-100" : "opacity-0"
                       )}
                       style={{ backgroundColor: `hsl(${color})` }}
@@ -457,7 +480,7 @@ export default function ProductSelectionPage() {
 
         {/* Quick tip */}
         {!loading && !error && visibleProducts.length > 0 && (
-          <div className="mt-10 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+          <div className="mt-10 hidden sm:flex items-center justify-center gap-2 text-xs text-muted-foreground">
             <span className="px-1.5 py-0.5 rounded bg-muted font-mono text-[10px]">Enter</span>
             <span>to select</span>
             <span className="mx-1">·</span>
@@ -468,24 +491,33 @@ export default function ProductSelectionPage() {
       </main>
 
       {/* Footer */}
-      <footer className="absolute bottom-0 left-0 right-0 border-t border-border/50 bg-card/50 backdrop-blur-sm">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between text-xs text-muted-foreground">
+      <footer className="relative border-t border-border/50 bg-card/50 backdrop-blur-sm">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col-reverse items-center gap-2 text-center sm:flex-row sm:justify-between sm:text-left text-xs text-muted-foreground">
           <span>&copy; {new Date().getFullYear()} Afrisinc. All rights reserved.</span>
-          <div className="flex items-center gap-4">
-            <button type="button" className="hover:text-foreground transition-colors">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <button
+              type="button"
+              className="px-1 py-2 md:p-0 hover:text-foreground transition-colors"
+            >
               Help
             </button>
-            <button type="button" className="hover:text-foreground transition-colors">
+            <button
+              type="button"
+              className="px-1 py-2 md:p-0 hover:text-foreground transition-colors"
+            >
               Privacy
             </button>
-            <button type="button" className="hover:text-foreground transition-colors">
+            <button
+              type="button"
+              className="px-1 py-2 md:p-0 hover:text-foreground transition-colors"
+            >
               Terms
             </button>
             <a
               href="https://afrisinc.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
+              className="px-1 py-2 md:p-0 hover:text-foreground transition-colors"
             >
               Website
             </a>
