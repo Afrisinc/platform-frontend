@@ -42,27 +42,3 @@ jobs:
           tags: |
             ghcr.io/${{ secrets.GHCR_OWNER }}/control:sha-${{ github.sha }}
             ghcr.io/${{ secrets.GHCR_OWNER }}/control:production
-
-      # Step 5: SSH deploy to VPS
-      - name: Deploy to VPS
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          port: 22
-          timeout: 30s
-          command_timeout: 10m
-
-          # 🔐 PASS DEPLOY CREDS TO VPS
-          envs: DEPLOY_GHCR_USERNAME,DEPLOY_GHCR_TOKEN
-          script: |
-            set -e
-            APP_PATH="${{ secrets.VPS_APP_PATH }}/control/prod"
-            cd $APP_PATH
-
-            echo "$DEPLOY_GHCR_TOKEN" | docker login ghcr.io -u "$DEPLOY_GHCR_USERNAME" --password-stdin
-
-            docker compose pull
-            docker compose up -d
-            docker image prune -af
