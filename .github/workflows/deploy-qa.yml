@@ -37,8 +37,8 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
         with:
-          context: .
-          push: true
+          images: |
+            ghcr.io/${{ secrets.GHCR_OWNER }}/control
           tags: |
-            ghcr.io/${{ secrets.GHCR_OWNER }}/control:sha-${{ github.sha }}
-            ghcr.io/${{ secrets.GHCR_OWNER }}/control:qa
+            type=raw,value=qa
+            type=sha,prefix=qa-sha-
